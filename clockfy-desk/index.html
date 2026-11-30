@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clockfy Desk</title>
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <section id="loginView" class="view login hidden">
+    <div class="login-hero">
+      <div class="brand"><div class="brand-logo">⏱</div><span>Clockfy Desk</span></div>
+      <h1>Seu tempo,<br><span>sem complicação.</span></h1>
+      <p>Inicie, pare e acompanhe seus apontamentos do Clockfy direto da área de trabalho.</p>
+      <div class="features">
+        <div class="feature"><b>Timer rápido</b><small>Um clique para iniciar ou parar.</small></div>
+        <div class="feature"><b>Resumo do dia</b><small>Total de hoje e da semana.</small></div>
+        <div class="feature"><b>Continuar tarefa</b><small>Retome um apontamento anterior.</small></div>
+        <div class="feature"><b>Lançamento manual</b><small>Esqueceu o timer? Lance depois.</small></div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form id="loginForm" class="login-card">
+        <h2>Conectar</h2>
+        <p class="muted">Gere a chave em <b>Configurações → Chaves de API</b> no Clockfy.</p>
+        <label>Chave de API (X-Api-Key)</label>
+        <input id="apiKeyInput" type="password" placeholder="Cole sua chave aqui" required autocomplete="off" />
+        <details>
+          <summary>Avançado</summary>
+          <label>URL base da API</label>
+          <input id="baseUrlInput" type="text" />
+          <small class="muted">Use <code>/api</code> quando hospedado no Netlify (proxy) ou no servidor local.</small>
+        </details>
+        <button type="submit" class="btn-primary" id="loginBtn">Entrar →</button>
+        <div id="loginError" class="error hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== APP ===================== -->
+  <section id="appView" class="view app hidden">
+    <header class="topbar">
+      <div class="brand small"><div class="brand-logo">⏱</div><span>Clockfy Desk</span></div>
+      <div class="topbar-right">
+        <select id="workspaceSelect" title="Workspace"></select>
+        <span id="userName" class="user"></span>
+        <button id="refreshBtn" class="icon-btn" title="Atualizar">⟳</button>
+        <button id="logoutBtn" class="icon-btn" title="Sair">⏻</button>
+      </div>
+    </header>
+
+    <!-- Timer -->
+    <div class="timer-card" id="timerCard">
+      <input id="descInput" class="desc" type="text" placeholder="No que você está trabalhando?" />
+      <div class="timer-row">
+        <select id="projectSelect"><option value="">Sem projeto</option></select>
+        <select id="taskSelect" class="hidden"><option value="">Sem tarefa</option></select>
+        <select id="tagSelect"><option value="">Sem tag</option></select>
+        <label class="chk" title="Faturável"><input type="checkbox" id="billableChk" /> $</label>
+        <div class="clock" id="clock">00:00:00</div>
+        <button id="timerBtn" class="btn-start">▶ Iniciar</button>
+      </div>
+      <button id="manualToggle" class="link-btn">+ Lançamento manual</button>
+      <div id="manualBox" class="manual hidden">
+        <input type="date" id="manualDate" />
+        <input type="time" id="manualStart" />
+        <span>até</span>
+        <input type="time" id="manualEnd" />
+        <button id="manualSave" class="btn-secondary">Salvar</button>
+      </div>
+    </div>
+
+    <!-- Resumo -->
+    <div class="stats">
+      <div class="stat"><small>Hoje</small><b id="todayTotal">0h 00m</b></div>
+      <div class="stat"><small>Semana</small><b id="weekTotal">0h 00m</b></div>
+      <div class="stat"><small>Apontamentos (semana)</small><b id="weekCount">0</b></div>
+    </div>
+
+    <!-- Lista -->
+    <div id="entries" class="entries"></div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Proxy: o app chama /api/* e o Netlify repassa para a API do Clockfy.
+# Resolve CORS e o bloqueio de "mixed content" (site HTTPS chamando API HTTP).
+[[redirects]]
+  from = "/api/*"
+  to = "http://clockfy.cervejariacidadeimperial.com/api/v1/:splat"
+  status = 200
+  force = true
